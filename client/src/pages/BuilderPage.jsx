@@ -1090,7 +1090,7 @@ const BuilderPage = () => {
           {/* Actual resume template viewport (has class print-area for @media print) */}
           <div
             className={`w-full transition-all duration-300 print-area ${
-              previewMobile ? 'max-w-xs sm:max-w-sm' : 'max-w-4xl'
+              previewMobile ? 'max-w-xs sm:max-w-sm' : 'preview-a4-page'
             } rounded-2xl overflow-hidden shadow-2xl print:shadow-none print:border-none`}
             style={{ transform: `scale(${previewScale})`, transformOrigin: 'top center' }}
           >

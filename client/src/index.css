@@ -107,12 +107,57 @@
   background: rgba(108, 99, 255, 0.4);
 }
 
+/* Screen mode A4 page preview container simulation */
+@media screen {
+  .preview-a4-page {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    max-width: 100% !important;
+    background: white !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Draw a subtle indicator line at the A4 page boundary (297mm heights) */
+  .preview-a4-page::after {
+    content: "PAGE BOUNDARY (A4)";
+    font-size: 8px;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    color: rgba(108, 99, 255, 0.5);
+    letter-spacing: 0.1em;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+      to bottom,
+      transparent calc(297mm - 1px),
+      rgba(108, 99, 255, 0.25) calc(297mm - 1px),
+      rgba(108, 99, 255, 0.25) 297mm,
+      transparent 297mm
+    );
+    background-size: 100% 297mm;
+    z-index: 20;
+    text-align: right;
+    padding-right: 1rem;
+    line-height: calc(297mm * 2 - 20px); /* Position it near the bottom of first page */
+  }
+}
+
 /* Custom CSS Print Styles for ATS friendly Resumes */
 @media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
   body {
     background: white !important;
     color: black !important;
-    font-size: 11pt !important;
+    font-size: 10.5pt !important;
     margin: 0 !important;
     padding: 0 !important;
     -webkit-print-color-adjust: exact !important;
@@ -126,9 +171,7 @@
 
   .print-area {
     display: block !important;
-    position: absolute !important;
-    left: 0 !important;
-    top: 0 !important;
+    position: relative !important;
     width: 100% !important;
     box-shadow: none !important;
     border: none !important;
@@ -141,6 +184,57 @@
   /* Page breaks helper */
   .page-break {
     page-break-before: always !important;
+    break-before: always !important;
+  }
+
+  /* Prevent page breaks inside critical layout segments */
+  .print-area section, 
+  .print-area h1,
+  .print-area h2,
+  .print-area h3,
+  .print-area h4,
+  .print-area .space-y-5 > div,
+  .print-area .space-y-4 > div,
+  .print-area .space-y-3 > div,
+  .print-area .space-y-6 > div,
+  .print-area li {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Optimize padding & gaps on print to fit layout within A4 size */
+  .print-area .p-10 {
+    padding: 18mm !important;
+  }
+  .print-area .p-12 {
+    padding: 18mm !important;
+  }
+  .print-area .p-8 {
+    padding: 15mm !important;
+  }
+  .print-area .gap-10 {
+    gap: 1.25rem !important;
+  }
+  .print-area .space-y-8 > * + * {
+    margin-top: 1rem !important;
+  }
+  .print-area .space-y-7 > * + * {
+    margin-top: 0.875rem !important;
+  }
+  .print-area .space-y-6 > * + * {
+    margin-top: 0.75rem !important;
+  }
+  .print-area .space-y-5 > * + * {
+    margin-top: 0.625rem !important;
+  }
+  .print-area .space-y-4 > * + * {
+    margin-top: 0.5rem !important;
+  }
+  .print-area .pb-3 {
+    padding-bottom: 0.375rem !important;
+  }
+  .print-area .mt-2 {
+    margin-top: 0.25rem !important;
   }
 
   a {
@@ -148,3 +242,4 @@
     color: black !important;
   }
 }
+

@@ -104,8 +104,8 @@ const ShareViewPage = () => {
       </header>
 
       {/* Main Print Wrapper Container */}
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-12 print-area">
-        <div className="rounded-2xl overflow-hidden shadow-2xl print:shadow-none print:border-none">
+      <main className="flex justify-center mt-8 sm:mt-12 print-area px-4">
+        <div className="preview-a4-page rounded-2xl overflow-hidden shadow-2xl print:shadow-none print:border-none">
           <TemplateSelector templateId={resume.templateId} data={resume} />
         </div>
       </main>
