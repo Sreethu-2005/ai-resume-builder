@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6C63FF;
+  --color-primary-dark: #554ce0;
+  --color-secondary: #8B5CF6;
+  --color-secondary-dark: #7c3aed;
+  --color-accent: #06B6D4;
+  --color-accent-dark: #0891b2;
+  --color-dark-bg: #0F172A;
+  --color-light-bg: #F8FAFC;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-headings: 'Poppins', sans-serif;
+
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+  --shadow-glass-hover: 0 8px 32px 0 rgba(108, 99, 255, 0.3);
+}
+
+@layer base {
+  body {
+    @apply antialiased selection:bg-primary selection:text-white;
+  }
+}
+
+@utility glass {
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@utility glass-card-dark {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+@utility glass-card-light {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(16px);
+}
+
+@utility text-gradient {
+  background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+}
+
+@utility btn-gradient {
+  background-image: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+  color: white;
+  font-weight: 500;
+  box-shadow: var(--shadow-glass);
+  transition: all 0.2s ease-in-out;
+}
+
+/* Custom animated neon mesh background blobs */
+.neon-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.blob-purple {
+  background: #6C63FF;
+  width: 400px;
+  height: 400px;
+  animation: floatBlob 25s infinite alternate;
+}
+
+.blob-blue {
+  background: #06B6D4;
+  width: 350px;
+  height: 350px;
+  animation: floatBlob2 20s infinite alternate;
+}
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(100px, 80px) scale(1.2); }
+}
+
+@keyframes floatBlob2 {
+  0% { transform: translate(0, 0) scale(1.1); }
+  100% { transform: translate(-80px, -50px) scale(0.9); }
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(108, 99, 255, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(108, 99, 255, 0.4);
+}
+
+/* Custom CSS Print Styles for ATS friendly Resumes */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide entire builder workspace elements except the print area */
+  .no-print {
+    display: none !important;
+  }
+
+  .print-area {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Page breaks helper */
+  .page-break {
+    page-break-before: always !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: black !important;
+  }
+}
