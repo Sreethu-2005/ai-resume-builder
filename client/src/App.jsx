@@ -12,6 +12,7 @@ import DashboardPage from './pages/DashboardPage';
 import BuilderPage from './pages/BuilderPage';
 import ShareViewPage from './pages/ShareViewPage';
 import AdminPage from './pages/AdminPage';
+import ResponsesPage from './pages/ResponsesPage';
 
 function App() {
   return (
@@ -59,6 +60,14 @@ function App() {
                 element={
                   <ProtectedRoute>
                     <BuilderPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/responses"
+                element={
+                  <ProtectedRoute>
+                    <ResponsesPage />
                   </ProtectedRoute>
                 }
               />

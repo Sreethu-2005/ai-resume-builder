@@ -50,9 +50,9 @@ export const ModernTemplate = ({ data }) => {
             <h4 className="font-extrabold uppercase text-blue-600 tracking-wider text-xs">Core Skills</h4>
             <div className="space-y-2.5">
               {skills.map((s, i) => (
-                <div key={i} className="flex justify-between items-center text-xs group">
-                  <span className="font-semibold text-gray-800">{s.name}</span>
-                  <span className="text-[11px] bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full text-center font-bold whitespace-nowrap group-hover:bg-blue-200 transition">{s.level}</span>
+                <div key={i} className="flex justify-between items-center gap-2 text-xs group">
+                  <span className="font-semibold text-gray-800 break-words min-w-0">{s.name}</span>
+                  <span className="text-[11px] bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full text-center font-bold whitespace-nowrap group-hover:bg-blue-200 transition shrink-0">{s.level}</span>
                 </div>
               ))}
             </div>
@@ -65,9 +65,9 @@ export const ModernTemplate = ({ data }) => {
             <h4 className="font-extrabold uppercase text-blue-600 tracking-wider text-xs">Languages</h4>
             <div className="space-y-2 text-xs">
               {languages.map((l, i) => (
-                <p key={i} className="flex justify-between items-center">
-                  <span className="font-semibold text-gray-800">{l.name}</span>
-                  <span className="text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full font-semibold text-[11px]">{l.proficiency}</span>
+                <p key={i} className="flex justify-between items-center gap-2">
+                  <span className="font-semibold text-gray-800 break-words min-w-0">{l.name}</span>
+                  <span className="text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full font-semibold text-[11px] shrink-0">{l.proficiency}</span>
                 </p>
               ))}
             </div>
@@ -1017,8 +1017,8 @@ export const SoftwareTemplate = ({ data }) => {
               <div className="space-y-2 text-sm text-slate-300">
                 {languages.map((l, idx) => (
                   <div key={idx} className="flex justify-between gap-2 rounded-2xl bg-white/5 p-3 border border-cyan-500/10">
-                    <span>{l.name}</span>
-                    <span className="text-cyan-300">{l.proficiency}</span>
+                    <span className="break-words min-w-0">{l.name}</span>
+                    <span className="text-cyan-300 shrink-0">{l.proficiency}</span>
                   </div>
                 ))}
               </div>

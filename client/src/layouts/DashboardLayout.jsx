@@ -12,7 +12,8 @@ import {
   Sparkles,
   Menu,
   X,
-  User
+  User,
+  MessageSquare
 } from 'lucide-react';
 
 const DashboardLayout = ({ children }) => {
@@ -30,6 +31,7 @@ const DashboardLayout = ({ children }) => {
 
   const menuItems = [
     { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+    { name: 'Responses', path: '/responses', icon: MessageSquare },
   ];
 
   if (isAdmin) {
@@ -130,7 +132,13 @@ const DashboardLayout = ({ children }) => {
               <Menu className="h-5 w-5" />
             </button>
             <h1 className="font-headings font-bold text-lg hidden sm:block">
-              {location.pathname === '/dashboard' ? 'Overview' : location.pathname === '/admin' ? 'Admin Statistics' : 'Workspace'}
+              {location.pathname === '/dashboard' 
+                ? 'Overview' 
+                : location.pathname === '/admin' 
+                ? 'Admin Statistics' 
+                : location.pathname === '/responses'
+                ? 'Recruiter Inquiries'
+                : 'Workspace'}
             </h1>
           </div>
 
