@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../services/api';
 import { TemplateSelector } from '../templates';
@@ -39,6 +39,27 @@ const ShareViewPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [formError, setFormError] = useState('');
+
+  // Auto-Scaling A4 Preview logic
+  const [scale, setScale] = useState(1);
+  const previewContainerRef = useRef(null);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (!previewContainerRef.current) return;
+      const parentWidth = previewContainerRef.current.clientWidth - 32; // account for px-4 padding
+      const a4Width = 794;
+      if (parentWidth < a4Width) {
+        setScale(parentWidth / a4Width);
+      } else {
+        setScale(1);
+      }
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [loading]); // recalculate when data loads
 
   useEffect(() => {
     const fetchPublicResume = async () => {
@@ -181,8 +202,22 @@ const ShareViewPage = () => {
       </header>
 
       {/* Main Print Wrapper Container */}
-      <main className="flex justify-center mt-8 sm:mt-12 print-area px-4">
-        <div className="preview-a4-page rounded-2xl overflow-hidden shadow-2xl print:shadow-none print:border-none">
+      <main 
+        ref={previewContainerRef}
+        className="flex justify-center mt-8 sm:mt-12 overflow-hidden print:block print:mt-0 print:px-0 px-4"
+        style={{ height: `${1123 * scale}px` }}
+      >
+        <div 
+          className="preview-a4-page rounded-2xl overflow-hidden shadow-2xl print:shadow-none print:border-none print-area origin-top"
+          style={{
+            transform: `scale(${scale})`,
+            transformOrigin: 'top center',
+            width: '794px',
+            minWidth: '794px',
+            height: '1123px',
+            minHeight: '1123px'
+          }}
+        >
           <TemplateSelector templateId={resume.templateId} data={resume} />
         </div>
       </main>

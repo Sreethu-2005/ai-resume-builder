@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useResume } from '../context/ResumeContext';
 import { TemplateSelector, templateMeta } from '../templates';
@@ -52,6 +52,34 @@ const BuilderPage = () => {
   const [activeTab, setActiveTab] = useState('personal');
   const [previewScale, setPreviewScale] = useState(1);
   const [previewMobile, setPreviewMobile] = useState(false);
+
+  // Auto-scaling logic for live A4 preview
+  const previewContainerRef = useRef(null);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (!previewContainerRef.current) return;
+      const parentWidth = previewContainerRef.current.clientWidth - 48; // account for p-6 padding
+      const a4Width = 794; // A4 width in pixels
+      
+      if (previewMobile) {
+        // Mobile View Scale
+        const mobileTargetWidth = Math.min(340, parentWidth);
+        setPreviewScale(mobileTargetWidth / a4Width);
+      } else {
+        // Desktop View Scale
+        if (parentWidth < a4Width) {
+          setPreviewScale(parentWidth / a4Width);
+        } else {
+          setPreviewScale(1);
+        }
+      }
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [previewMobile, loading]);
 
   // AI Tool Overlays / Modals
   const [aiSummaryOpen, setAiSummaryOpen] = useState(false);
@@ -1064,23 +1092,26 @@ const BuilderPage = () => {
         </section>
 
         {/* Right Side: Live preview (print-area holds resume) */}
-        <section className="flex-1 bg-slate-200 dark:bg-slate-950/60 p-6 flex flex-col items-center justify-between overflow-y-auto relative z-10">
+        <section 
+          ref={previewContainerRef}
+          className="flex-1 bg-slate-200 dark:bg-slate-950/60 p-6 flex flex-col items-center justify-start overflow-y-auto relative z-10"
+        >
           
           {/* Controls bar (no-print) */}
           <div className="no-print w-full max-w-4xl flex items-center justify-between pb-4 border-b border-slate-200 dark:border-white/5 mb-6 text-xs text-slate-400">
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-white/5 font-bold uppercase tracking-wider text-[10px]">Canvas preview</span>
+              <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-white/5 font-bold uppercase tracking-wider text-[10px]">A4 Canvas preview</span>
             </div>
             <div className="flex gap-2">
               <button
                 onClick={() => setPreviewMobile(false)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${!previewMobile ? 'bg-white dark:bg-white/10 text-slate-800 dark:text-white font-bold' : 'text-slate-400'}`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${!previewMobile ? 'bg-white dark:bg-white/10 text-slate-800 dark:text-white font-bold' : 'text-slate-400'}`}
               >
                 Desktop Page
               </button>
               <button
                 onClick={() => setPreviewMobile(true)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${previewMobile ? 'bg-white dark:bg-white/10 text-slate-800 dark:text-white font-bold' : 'text-slate-400'}`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${previewMobile ? 'bg-white dark:bg-white/10 text-slate-800 dark:text-white font-bold' : 'text-slate-400'}`}
               >
                 Mobile View
               </button>
@@ -1089,12 +1120,22 @@ const BuilderPage = () => {
 
           {/* Actual resume template viewport (has class print-area for @media print) */}
           <div
-            className={`w-full transition-all duration-300 print-area ${
-              previewMobile ? 'max-w-xs sm:max-w-sm' : 'preview-a4-page'
-            } rounded-2xl overflow-hidden shadow-2xl print:shadow-none print:border-none`}
-            style={{ transform: `scale(${previewScale})`, transformOrigin: 'top center' }}
+            className="w-full flex justify-center items-start overflow-hidden print:block print:w-full print:h-auto print:overflow-visible"
+            style={{ height: `${1123 * previewScale}px` }}
           >
-            <TemplateSelector templateId={resume.templateId} data={resume} />
+            <div
+              className="preview-a4-page rounded-2xl overflow-hidden shadow-2xl print:shadow-none print:border-none print-area origin-top"
+              style={{
+                transform: `scale(${previewScale})`,
+                transformOrigin: 'top center',
+                width: '794px',
+                minWidth: '794px',
+                height: '1123px',
+                minHeight: '1123px'
+              }}
+            >
+              <TemplateSelector templateId={resume.templateId} data={resume} />
+            </div>
           </div>
 
           <div className="h-6"></div>

@@ -173,6 +173,8 @@
     display: block !important;
     position: relative !important;
     width: 100% !important;
+    transform: none !important;
+    height: auto !important;
     box-shadow: none !important;
     border: none !important;
     margin: 0 !important;
